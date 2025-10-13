@@ -24,7 +24,6 @@ O usuário digita um texto ou uma URL, e a aplicação consome a API do `goqr.me
 * **Integração com API Externa:** O projeto utiliza JavaScript para fazer uma requisição (`fetch`) a uma API pública, passando os dados do usuário como parâmetros na URL.
 * **Manipulação Dinâmica do DOM:** O JavaScript é responsável por pegar o texto do `input`, montar a URL da API e atualizar o atributo `src` da tag `<img>` para exibir o resultado.
 * **Validação de Entrada:** O código verifica se o campo de texto não está vazio antes de tentar gerar o código, evitando chamadas desnecessárias à API e melhorando a experiência do usuário.
-* **Opção para Salvar:** Inclui um botão que abre a imagem do QR Code em uma nova aba, permitindo que o usuário a salve facilmente em seu dispositivo (uma solução UX para contornar as restrições de segurança CORS do navegador).
 
 ---
 
