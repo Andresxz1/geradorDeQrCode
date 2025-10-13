@@ -25,4 +25,6 @@ qrCodeBtn.addEventListener("click", () => {
 
 input.addEventListener("click", () =>{
     pErroDigiteAlgo.classList.remove("active");
+    qrCodeBtn.innerHTML = "Gerar QR Code";
+
 });
