@@ -1,6 +1,6 @@
 # Gerador de QR Code 📲
 
-![Demonstração do Gerador de QR Code](./qrcode-demo.gif)
+![Demonstração do Gerador de QR Code](./qrcode-demoo.gif)
 
 ## 🚀 Acesso ao Projeto
 
