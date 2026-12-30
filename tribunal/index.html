@@ -73,12 +73,11 @@ dialog::backdrop{background:#2b0a12cc}dialog ol{padding-left:22px;margin:12px 0;
 <div id="net" role="status"></div>
 <div id="fx" role="alert"></div>
 <dialog id="rules"><h2>Como se joga</h2>
-<ol><li>Em cada caso, um é o <b>juiz</b>, um é o <b>réu</b> e um é o <b>advogado</b>. Os papéis vão rodando.</li>
-<li>O juiz acusa. Réu e advogado escolhem provas malucas e inventam na hora como elas provam a inocência.</li>
-<li>Réu e advogado têm uma <b>palavra secreta</b>. Fale no meio da defesa sem ninguém perceber e toque em “Já falei”.</li>
-<li>Quem não está falando pode gritar <b>PROTESTO</b>: a pessoa tem que trocar a última coisa que disse.</li>
-<li>No fim o juiz tenta adivinhar as palavras e dá o veredito.</li></ol>
-<p><b>Pontos:</b> inocente vale 2 para o réu e 2 para o advogado. Melhor atuação vale 2. Palavra secreta que passou batida vale 2. Se o juiz descobrir, os 2 são dele.</p><br>
+<ol><li>Aconteceu um crime ridículo e só tem <b>dois suspeitos</b>. O terceiro é o <b>juiz</b>.</li>
+<li>Cada suspeito escolhe uma prova maluca e tem 30 segundos para botar a culpa no outro.</li>
+<li>Depois vem o <b>bate-boca</b>: 20 segundos com os dois falando juntos.</li>
+<li>O juiz escolhe o culpado. Quem se safou ganha 1 ponto, e o culpado paga uma prenda.</li></ol>
+<p>Os papéis vão rodando. Ganha quem se safar mais vezes.</p><br>
 <button id="closeRules">Entendi</button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
@@ -87,26 +86,17 @@ dialog::backdrop{background:#2b0a12cc}dialog ol{padding-left:22px;margin:12px 0;
 const D={
 caso:["Roubou o último pedaço de pizza da Lua","Ensinou um pombo a dirigir ônibus","Trocou a água do mar por refrigerante sem gás","Vendeu a própria sombra para três pessoas diferentes","Fez uma capivara virar prefeita por um dia","Escondeu todas as segundas-feiras do calendário","Convenceu um dinossauro a fazer aula de balé","Pintou a zebra do zoológico de xadrez","Colocou despertador dentro de um vulcão","Deu um susto tão grande no Wi-Fi que ele fugiu","Subornou o vento para bagunçar só o cabelo da vizinha","Abriu uma creche para fantasmas sem autorização","Roubou o molho secreto da cantina e tomou banho com ele","Fez um elefante caber num elevador lotado","Trocou o hino da escola pelo barulho de um pato","Alugou o Sol para uma festa de aniversário","Mandou mensagem de bom dia para 8 bilhões de pessoas","Deixou uma múmia de castigo sem papel higiênico","Usou um tubarão como despertador do prédio","Ensinou palavrão em francês para o papagaio da diretora","Colou todas as meias do mundo num varal só","Vendeu ingresso para assistir à geladeira abrindo","Fingiu ser um poste durante sete meses","Engoliu o apito do juiz na final do campeonato","Organizou uma corrida de tartarugas que ainda não acabou","Levou um jacaré para a aula de natação dos bebês","Congelou o feijão da avó no pote de sorvete e não avisou","Criou um clube secreto só para chinelos esquerdos","Hipnotizou a fila do pão para passar na frente","Fez um robô se apaixonar pelo micro-ondas"],
 prova:["Um chinelo ainda quente","Meia banana com marca de batom","Um bilhete escrito por uma formiga","Um áudio de 14 minutos só de respiração","Uma foto borrada de um cotovelo","A certidão de nascimento de um tijolo","Um guarda-chuva que só abre em festa","Uma peruca encontrada dentro do arroz","Um diploma de mergulho em piscina de bolinha","O diário secreto da geladeira","Um queijo com impressões digitais","Uma testemunha: o peixe do vizinho","Um mapa do tesouro que leva até o banheiro","Um controle remoto sem pilha","Um print de conversa com um cacto","Três grãos de feijão algemados","Uma nota fiscal de 400 patinhos de borracha","Um dente de alho apaixonado","A gravação de um galo desafinado","Um crachá de estagiário do Papai Noel","Um atestado médico assinado por um gato","Um capacete feito de melancia","Uma mala cheia de tampas de panela","Um ingresso para um show que nunca existiu","A pegada de alguém com sete dedos","Uma colher que chora","Um trevo de cinco folhas com defeito","Um troféu de segundo lugar em soneca","Uma cueca do avesso pendurada numa antena","Um pão de queijo de 1987","Uma vaca inflável com habilitação","Um óculos que só enxerga mentira","Um GPS que só fala “se vira”","Uma carta de amor para um ventilador","Um boné com rastros de purpurina","Um relógio que marca hora do lanche o dia todo","Uma receita de bolo em código secreto","Um boneco de neve em julho","Um sapato com cheiro de culpa","Uma planta que viu tudo","Um saco vazio com ar importado","Um álbum de figurinhas de advogados","Meio bigode falso","Um pijama à prova de perguntas","Uma lanterna que ilumina o passado","Um carimbo escrito “não fui eu”","Uma galinha de óculos escuros","Um abacaxi com álibi"],
-acusa:["Seu nome estava escrito em ketchup no local do crime","Uma velhinha viu tudo de binóculo","O réu pesquisou “como não parecer culpado” ontem à noite","Acharam purpurina do crime no seu travesseiro","Um drone filmou o réu dançando depois do crime","O cachorro da vizinha apontou para você","O réu apareceu com um chapéu suspeito no mesmo dia","Seu álibi é um boneco de papelão","O réu riu quando ouviu a notícia","Tem 63 ligações suas para um zoológico","Você deixou uma avaliação de 5 estrelas para o crime","O elevador confessou que levou você","Encontraram seu chinelo a 200 km de casa","O réu comprou uma máscara, uma corda de pular e 9 pudins","Sua própria avó disse “foi essa criatura aí”","O réu postou “kkk consegui” às 3 da manhã","Seu nome é o único na lista de convidados do crime","O papagaio repete seu nome e a palavra “plano”","O réu tem uma camiseta escrito “eu fiz isso”","Uma câmera pegou seu cotovelo inconfundível","O réu suou quando viu um ventilador","Você já fez isso antes, só que com um camelo","O padeiro reconheceu sua risada","O réu tentou pagar a fiança com figurinhas"],
-perg:["Se você é inocente, por que está respirando desse jeito?","O que você estava fazendo às 25 horas daquele dia?","Quem é Cleiton, e por que ele chorou?","Por que havia uma galinha no seu bolso?","Explique o barulho. Você sabe qual barulho.","Quantos cúmplices eram, e por que todos eram patos?","O que tem dentro da mochila que você jogou no rio?","Por que você saiu correndo e depois voltou andando de costas?","Qual foi a última coisa que você disse para o cacto?","Se eu ligar para a sua mãe agora, o que ela me conta?","Imite exatamente a cara que você fez na hora.","Por que o segurança chama você de “lenda”?","Você faria tudo de novo por um pastel?","Conte o que aconteceu, só que de trás para frente.","Que música tocava, e por que você cantou junto?","Por que sua única testemunha fugiu para o Paraguai?","Descreva o verdadeiro culpado com detalhes demais.","O que significa a tatuagem de chiclete no seu braço?","Por que você pediu recibo?","O que você aprendeu com essa experiência?","Quem ensinou você a andar tão em silêncio?","Por que a galinha quer falar só com você?","Prove que você não é três crianças num casaco.","Você jura pela sua comida favorita? Qual é?"],
-virada:["Agora todo mundo da defesa fala cochichando","A defesa agora fala como narrador de futebol","A defesa agora fala como apresentador de telejornal","Toda frase da defesa termina com “Excelência”","A defesa agora fala em câmera lenta","A defesa agora fala como uma vovó brava","A defesa agora fala como um robô com pouca bateria","A defesa agora fala como vilão de novela","A defesa não pode mais dizer a palavra “não”","A defesa agora fala cantando","A defesa precisa citar um bicho em toda frase","A defesa agora está morrendo de medo do juiz","A defesa agora fala como se estivesse debaixo d'água","A defesa agora fala de olhos fechados","A defesa agora fala como vendedor de feira","Réu e advogado descobrem que são primos distantes","A defesa agora fala como se fosse uma história de terror","A defesa agora está completamente apaixonada pela mobília","A defesa agora fala segurando o riso. Riu, troca de assunto","A defesa agora fala como influencer fazendo publi"],
-palavra:["pamonha","helicóptero","bigode","tartaruga","sabonete","trampolim","pepino","dentista","foguete","travesseiro","lasanha","pinguim","gravata","tesoura","mochila","camelo","berinjela","elevador","sanfona","cotovelo","chuveiro","abacate","dinossauro","farofa","bicicleta","polvo","semáforo","coxinha","geladeira","pirata","cebola","violino","vassoura","jacaré","panqueca","satélite","sorvete","espelho","girafa","ventilador","pipoca","castelo","mosquito","tapete","brigadeiro","submarino","peruca","lagartixa","melancia","telefone","cobertor","palhaço","iogurte","escada","múmia","canudo"],
+clima:["Os dois falam cochichando","Os dois falam como narrador de futebol","Os dois falam como apresentador de telejornal","Os dois falam em câmera lenta","Os dois falam como vovó brava","Os dois falam como robô com pouca bateria","Os dois falam como vilão de novela","Os dois falam cantando","Os dois falam como se estivessem debaixo d'água","Os dois falam como vendedor de feira","Os dois falam como influencer fazendo publi","Os dois falam como se fosse uma história de terror"],
 pena:["Falar com voz de bebê até o próximo caso","Elogiar o travesseiro por 20 segundos","Imitar um pato sempre que alguém disser seu nome, até o próximo caso","Contar uma piada ruim agora mesmo","Fazer uma declaração de amor para o cobertor","Chamar todo mundo de “Vossa Alteza” até o próximo caso","Cantar um pedacinho de uma música com voz de ópera","Ficar sem falar “eu” até o próximo caso","Fazer a melhor cara de peixe por 10 segundos","Inventar um hino para a sua meia","Narrar a própria respiração por 15 segundos","Fazer a risada do vilão três vezes","Pedir desculpas oficialmente a uma galinha imaginária","Falar só com perguntas até o próximo caso","Imitar um dos outros jogadores por 15 segundos","Fazer um comercial da própria cama"]
 };
-const TURNS=[
- {k:"acusa",who:"juiz",deck:"acusa",s:40,t:"Acusação",ask:"Escolha a prova contra o réu",say:"Leia o crime em voz alta e acuse com tudo!"},
- {k:"reu",who:"reu",deck:"hand",s:45,t:"Defesa do réu",ask:"Escolha uma prova a seu favor",say:"Explique como isso prova sua inocência!"},
- {k:"virada"},
- {k:"adv",who:"adv",deck:"hand",s:45,t:"Defesa do advogado",ask:"Escolha uma prova para salvar seu cliente",say:"Junte com a história do réu e convença o juiz!"},
- {k:"perg",who:"reu",by:"juiz",deck:"perg",s:40,t:"Interrogatório",ask:"Escolha a pergunta mais difícil",say:"Responda ao juiz sem gaguejar!"},
- {k:"final",who:"adv",deck:"hand",s:35,t:"Última palavra",ask:"Escolha a prova final",say:"Faça o discurso final mais dramático da sua vida!"}];
-const ROLE={juiz:"Juiz",reu:"Réu",adv:"Advogado"};
+const TURNS=[{who:"reu",s:30},{who:"adv",s:30},{who:null,s:20}];
+const ROLE={juiz:"Juiz",reu:"Suspeito",adv:"Suspeito"};
 {
 const $=q=>document.querySelector(q),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const rnd=n=>Math.floor(Math.random()*n),uid=()=>Math.random().toString(36).slice(2,11);
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get(k){try{return JSON.parse(localStorage.getItem("tribunal."+k))}catch{return null}},set(k,v){try{localStorage.setItem("tribunal."+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("tribunal."+k)}catch{}}};
+const store={get(k){try{return JSON.parse(localStorage.getItem("tribunal2."+k))}catch{return null}},set(k,v){try{localStorage.setItem("tribunal2."+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("tribunal2."+k)}catch{}}};
 const me=store.get("me")||uid();store.set("me",me);
 let nick=store.get("nick")||"",mute=!!store.get("mute");
 
@@ -132,7 +122,7 @@ const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 // ===== Rede: dois servidores ao mesmo tempo; se um cair, o outro segura =====
 const BROKERS=window.__BROKERS||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
 let conns=[],room="",isHost=false,S=null,H=null,lastState=0,joinedAt=0,seen=new Set();
-const topic=x=>`tribunal-absurdo/v1/${room}/${x}`;
+const topic=x=>`tribunal-absurdo/v2/${room}/${x}`;
 const up=()=>conns.some(c=>c.connected);
 function connect(){
  disconnect();joinedAt=Date.now();
@@ -154,17 +144,15 @@ function net(t){const e=$("#net");if(e.textContent!==t)e.textContent=t}
 const cast=()=>{if(!isHost||!S)return;S.n=Math.max(S.n+1,Date.now());S.left=S.end?Math.max(0,S.end-Date.now()):null;const{end,...o}=S;pub("s",{S:o},0);store.set("host",{room,S,H,at:Date.now()})};
 const change=f=>{const was=JSON.parse(JSON.stringify(S));f();cast();fxDiff(was,S);render()};
 function draw(deck,n){const u=H.used[deck]||(H.used[deck]=[]);let free=D[deck].map((_,i)=>i).filter(i=>!u.includes(i));if(free.length<n){u.length=0;free=D[deck].map((_,i)=>i)}const p=shuf(free).slice(0,n);u.push(...p);return p.map(i=>D[deck][i])}
-const newState=pl=>({n:0,ph:"lobby",pl,total:3,r:0,end:null,prot:null});
+const newState=pl=>({n:0,ph:"lobby",pl,total:3,r:0,end:null});
 function newCase(){
  const o=S.order,r=S.r;S.role={juiz:o[r%3],reu:o[(r+1)%3],adv:o[(r+2)%3]};
- S.caso=draw("caso",1)[0];S.hand={reu:draw("prova",3),adv:draw("prova",3)};S.opts={acusa:draw("acusa",3),perg:draw("perg",3)};
- const w=draw("palavra",8);S.word={reu:{w:w[0],o:shuf(w.slice(0,4)),said:false,g:null},adv:{w:w[4],o:shuf(w.slice(4,8)),said:false,g:null}};
- S.virada=draw("virada",1)[0];S.pena=draw("pena",1)[0];S.tw=false;S.used={[S.role.juiz]:2,[S.role.reu]:1,[S.role.adv]:1};S.table=[];S.card=null;S.ti=0;S.end=null;S.res=null;S.ph="caso"}
+ S.caso=draw("caso",1)[0];S.hand={reu:draw("prova",3),adv:draw("prova",3)};S.pena=draw("pena",1)[0];
+ S.clima=S.r>=S.total-S.total/3?draw("clima",1)[0]:null;S.table={};S.card=null;S.ti=0;S.end=null;S.res=null;S.ph="caso"}
 function next(){S.end=null;S.card=null;S.ti++;
- if(S.ti>=TURNS.length){S.ph="palavra";if(!wordsLeft().length)S.ph="veredito"}
- else if(TURNS[S.ti].k=="virada"){S.ph="virada";S.tw=true}
- else S.ph="turno"}
-const wordsLeft=()=>["reu","adv"].filter(r=>S.word[r].said&&S.word[r].g==null);
+ if(S.ti>=TURNS.length)S.ph="veredito";
+ else if(!TURNS[S.ti].who){S.card="bate-boca";S.end=Date.now()+TURNS[S.ti].s*1000}}
+const rival=r=>r=="reu"?"adv":"reu",low=c=>c[0].toLowerCase()+c.slice(1);
 function act(p,m){
  if(!S)return;const pl=S.pl.find(x=>x.p==p);
  if(m.t=="hello"){
@@ -179,16 +167,9 @@ function act(p,m){
   total(){if(host&&S.ph=="lobby"&&[3,6].includes(m.v))change(()=>S.total=m.v)},
   start(){if(host&&["lobby","fim"].includes(S.ph)&&S.pl.length==3)change(()=>{S.pl.forEach(x=>x.pts=0);S.order=shuf(S.pl.map(x=>x.p));S.r=0;newCase()})},
   open(){if(S.ph=="caso"&&mine=="juiz")change(()=>S.ph="turno")},
-  pick(){if(S.ph!="turno"||S.card||mine!=(T.by||T.who))return;const L=T.deck=="hand"?S.hand[mine]:S.opts[T.deck];if(!L[m.v])return;
-   change(()=>{S.card=L[m.v];if(T.deck=="hand")L.splice(m.v,1);if(T.k!="perg")S.table.push({r:T.who,c:S.card});S.end=Date.now()+T.s*1000})},
-  done(){if(S.ph=="turno"&&S.card&&mine==T.who)change(next)},
-  cont(){if(S.ph=="virada"&&mine=="juiz")change(next)},
-  prot(){if(S.ph=="turno"&&S.card&&mine!=T.who&&S.used[p]>0)change(()=>{S.used[p]--;S.end+=6000;S.prot={id:uid(),by:pl.nick,to:nickOf(R[T.who])}})},
-  said(){if(S.word?.[mine]&&["turno","virada"].includes(S.ph))change(()=>S.word[mine].said=!!m.v)},
-  guess(){if(S.ph!="palavra"||mine!="juiz")return;const r=wordsLeft()[0],w=S.word[r];if(!w||!w.o.includes(m.v))return;change(()=>{w.g=m.v;if(!wordsLeft().length)S.ph="veredito"})},
-  verdict(){if(S.ph!="veredito"||mine!="juiz"||!["reu","adv"].includes(m.star))return;change(()=>{
-   const g={juiz:0,reu:0,adv:0};if(m.v){g.reu+=2;g.adv+=2}g[m.star]+=2;for(const r of["reu","adv"]){const w=S.word[r];if(w.said)g[w.g==w.w?"juiz":r]+=2}
-   for(const r in g)S.pl.find(x=>x.p==R[r]).pts+=g[r];S.res={ok:!!m.v,star:m.star,g};S.ph="res"})},
+  pick(){if(S.ph!="turno"||S.card||mine!=T.who)return;const c=S.hand[mine][m.v];if(!c)return;change(()=>{S.card=S.table[mine]=c;S.end=Date.now()+T.s*1000})},
+  done(){if(S.ph=="turno"&&S.card&&mine==(T.who||"juiz"))change(next)},
+  verdict(){if(S.ph!="veredito"||mine!="juiz"||!["reu","adv"].includes(m.v))return;change(()=>{const free=rival(m.v);S.pl.find(x=>x.p==R[free]).pts++;S.res={g:m.v,free};S.ph="res"})},
   nextcase(){if(S.ph=="res"&&host)change(()=>{S.r++;S.r>=S.total?S.ph="fim":newCase()})}
  };if(Object.hasOwn(go,m.t))go[m.t]()}
 const nickOf=p=>S.pl.find(x=>x.p==p)?.nick||"?";
@@ -196,17 +177,18 @@ const nickOf=p=>S.pl.find(x=>x.p==p)?.nick||"?";
 // ===== Efeitos =====
 let fxT;
 function fxDiff(a,b){if(!a)return;
- if(b.prot&&b.prot.id!=a.prot?.id){play("protesto");buzz([80,40,200]);const f=$("#fx");f.innerHTML=`<div class="big">PROTESTO!</div><h2>${esc(b.prot.by)} protestou!<br>${esc(b.prot.to)}, troque a última coisa que você disse!</h2>`;f.className="on";clearTimeout(fxT);fxT=setTimeout(()=>f.className="",2800);return}
- if(a.ph!=b.ph||a.ti!=b.ti){scrollTo(0,0);if(b.ph=="caso"){play("martelo");buzz(200)}else if(b.ph=="virada"){play("tambor");buzz([60,60,60])}else if(b.ph=="res"){play("martelo");setTimeout(()=>play(b.res.ok?"palmas":"vaia"),900);buzz(300)}else if(b.ph=="fim")play("vitoria");else play("gongo")}
+
+ if(b.ph=="turno"&&b.ti==2&&a.ti!=2){play("protesto");buzz([80,40,200]);scrollTo(0,0);const f=$("#fx");f.innerHTML=`<div class="big">BATE-BOCA!</div><h2>Os dois podem falar ao mesmo tempo!</h2>`;f.className="on";clearTimeout(fxT);fxT=setTimeout(()=>f.className="",1600);return}
+ if(a.ph!=b.ph||a.ti!=b.ti){scrollTo(0,0);if(b.ph=="caso"){play("martelo");buzz(200)}else if(b.ph=="res"){play("martelo");setTimeout(()=>play("vaia"),900);buzz(300)}else if(b.ph=="fim")play("vitoria");else play("gongo")}
  else if(b.card&&!a.card)play("carta");else if(b.pl.length>a.pl.length)play("carta")}
 
 // ===== Telas =====
-let key="",sel={};
+let key="";
 const btn=(a,t,c="",v="")=>`<button data-a="${a}" class="${c}" data-v="${esc(v)}">${t}</button>`;
 const topbar=t=>`<div class="top"><b>${t}</b>${btn("rules","Regras","ghost")}${btn("mute",mute?"Ligar som":"Tirar som","ghost")}${btn("leave","Sair","ghost")}</div>`;
-const score=(gain)=>`<div class="players">${[...S.pl].sort((a,b)=>b.pts-a.pts).map(x=>{const r=Object.keys(S.role).find(k=>S.role[k]==x.p);return`<div class="pl">${face(r)}<b>${esc(x.nick)}${x.p==me?" (você)":""}<br><span class="sub">${ROLE[r]}${gain?`, +${gain[r]} neste caso`:""}</span></b><span class="n">${Number(x.pts)}</span></div>`}).join("")}</div>`;
+const score=(gain)=>`<div class="players">${[...S.pl].sort((a,b)=>b.pts-a.pts).map(x=>{const r=Object.keys(S.role).find(k=>S.role[k]==x.p);return`<div class="pl">${face(r)}<b>${esc(x.nick)}${x.p==me?" (você)":""}<br><span class="sub">${gain?(r=="juiz"?"Foi o juiz":gain==r?"Se safou, +1":"Culpado"):""}</span></b><span class="n">${Number(x.pts)}</span></div>`}).join("")}</div>`;
 function home(){key="home";const saved=store.get("host"),old=saved&&Date.now()-saved.at<3*36e5?saved:null,g=store.get("guest"),h=/^#[A-Z]{4}$/i.test(location.hash)?location.hash.slice(1).toUpperCase():"";
- app.innerHTML=`${homeStage}<div class="pad grow"><h1>Tribunal do Absurdo</h1><p>Três celulares, um crime ridículo e provas que não fazem sentido.</p>
+ app.innerHTML=`${homeStage}<div class="pad grow"><h1>Tribunal do Absurdo</h1><p>Dois suspeitos, um juiz e um crime ridículo. Bote a culpa no outro.</p>
  <div><label for="nick">Seu apelido</label><input id="nick" maxlength="14" autocomplete="off" value="${esc(nick)}"></div>
  ${h?"":btn("create","Criar sala")}
  <div class="row"><input id="code" aria-label="Código da sala" placeholder="CÓDIGO" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(h||g||"")}">${btn("join","Entrar",h?"":"alt")}</div>
@@ -216,35 +198,31 @@ function render(){
  if(!S){app.innerHTML=`${topbar("Sala "+esc(room))}<div class="pad"><h2>Procurando a sala ${esc(room)}…</h2><p>Confira se o código está certo e se quem criou a sala está com o jogo aberto na tela.</p></div>`;key="wait";return}
  if(S.closed){stop();toast("A sala foi encerrada.");return}
  if(!S.pl.some(x=>x.p==me)){if(S.full==me){stop();toast("Essa sala já está cheia ou o jogo já começou.")}return}
- const k=JSON.stringify({...S,n:0,left:0,end:0,full:0,mute,sel});if(k==key){tick();return}key=k;
+ const k=JSON.stringify({...S,n:0,left:0,end:0,full:0,mute});if(k==key){tick();return}key=k;
  const R=S.role,my=R&&Object.keys(R).find(r=>R[r]==me),T=TURNS[S.ti],off=S.pl.filter(x=>!x.on&&x.p!=me).map(x=>esc(x.nick));
  const warn=off.length?`<div class="twist">${off.join(" e ")} caiu. É só abrir o jogo de novo e entrar na sala ${esc(room)}.</div>`:"";
  const wait=(r,t)=>`<p class="sub">Esperando ${esc(nickOf(R[r]))} ${t}</p>`;
  const head=S.ph=="lobby"?"Sala de espera":S.ph=="fim"?"Fim de jogo":`Caso ${S.r+1}/${S.total}: ${ROLE[my].toLowerCase()}`;
- const word=S.word?.[my]&&["caso","turno","virada"].includes(S.ph)?`<div class="secret"><span>Sua palavra secreta<b>${esc(S.word[my].w)}</b></span>${S.ph=="caso"?"":btn("said",S.word[my].said?"Falei! Desfazer":"Já falei",S.word[my].said?"alt":"",S.word[my].said?"":"1")}</div>`:"";
- const crime=`<div class="paper"><small>${esc(nickOf(R?.reu))} vai responder por este crime:</small><h2>${esc(S.caso)}</h2></div>`;
+const two=()=>`${esc(nickOf(R.reu))} ou ${esc(nickOf(R.adv))}`;
+ const crime=`<div class="paper"><small>O crime:</small><h2>${esc(S.caso)}</h2></div>`,clima=S.clima?`<div class="twist"><b>Caso especial:</b> ${esc(S.clima)}</div>`:"";
  let h="",foot="";
  if(S.ph=="lobby"){const host=isHost;
   h=`<div class="pad grow"><p style="text-align:center">Nos outros celulares, entre com este código:</p><div class="room">${esc(room)}</div>${/^https?:$/.test(location.protocol)?btn("invite","Mandar o link do jogo","alt"):""}
   <div class="players">${[0,1,2].map(i=>{const x=S.pl[i];return`<div class="pl" ${x?"":'style="opacity:.55"'}>${face(["juiz","reu","adv"][i])}<b>${x?esc(x.nick)+(x.p==me?" (você)":""):"Cadeira vazia"}</b></div>`}).join("")}</div>${warn}
-  ${host?`<div class="row">${[3,6].map(n=>btn("total",`${n} casos<br><span class="sub">uns ${n*6} minutos</span>`,S.total==n?"":"alt",n)).join("")}</div>`:""}</div>`;
+  ${host?`<div class="row">${[3,6].map(n=>btn("total",`${n} casos<br><span class="sub">uns ${n*3} minutos</span>`,S.total==n?"":"alt",n)).join("")}</div>`:""}</div>`;
   foot=host?`<button data-a="start" ${S.pl.length<3?"disabled":""}>${S.pl.length<3?`Falta${3-S.pl.length>1?"m":""} ${3-S.pl.length} para começar`:"Começar o julgamento"}</button>`:`<p style="text-align:center">${esc(S.pl[0].nick)} vai começar o jogo.</p>`}
- else if(S.ph=="caso"){h=`${stage(my)}<div class="pad grow"><h2>${{juiz:"Você é o juiz. Ordem no tribunal!",reu:"Você é o réu. Se vira!",adv:"Você é o advogado. Salve seu cliente!"}[my]}</h2>${crime}${word}${word?"<p>Fale essa palavra em alguma defesa sem o juiz perceber.</p>":"<p>Fique de ouvido: o réu e o advogado têm, cada um, uma palavra secreta para encaixar na fala.</p>"}${warn}</div>`;
-  foot=my=="juiz"?btn("open","Bater o martelo e abrir a sessão"):wait("juiz","abrir a sessão")}
- else if(S.ph=="turno"){const by=T.by||T.who,L=T.deck=="hand"?S.hand[my]:S.opts[T.deck],tw=S.tw&&T.who!="juiz"?`<div class="twist">${esc(S.virada)}</div>`:"";
-  if(!S.card){h=`${stage(by)}<div class="pad grow"><h2>${T.t}</h2>${my==by?`<p>${T.ask}</p><div class="pick">${L.map((c,i)=>btn("pick",esc(c),"",i)).join("")}</div>`:`${crime}${wait(by,T.k=="perg"?"escolher a pergunta":"escolher uma prova")}`}${tw}${word}${warn}</div>`}
-  else{const me1=my==T.who;h=`${stage(T.who)}<div class="pad grow"><h2>${me1?T.say:`${esc(nickOf(R[T.who]))} está com a palavra`}</h2><div class="paper"><small>${T.k=="perg"?"Pergunta do juiz":T.k=="acusa"?"Prova da acusação":"Prova da defesa"}</small><p class="big" style="font-size:22px">${esc(S.card)}</p>${T.k=="acusa"||me1?`<small>Crime: ${esc(S.caso)}</small>`:""}</div>${tw}${word}${warn}</div>`;
-   foot=me1?btn("done","Terminei de falar"):`<button data-a="prot" class="protest" ${S.used[me]?"":"disabled"}>PROTESTO!${S.used[me]>1?" (2)":""}</button><div class="row3">${btn("fx","Palmas","alt","palmas")}${btn("fx","Vaia","alt","vaia")}${btn("fx","Tambor","alt","tambor")}</div>`}}
- else if(S.ph=="virada"){h=`${stage("juiz")}<div class="pad grow"><h2>Reviravolta no tribunal!</h2><div class="paper"><p class="big" style="font-size:24px">${esc(S.virada)}</p><small>Vale até o fim deste caso.</small></div>${word}${warn}</div>`;foot=my=="juiz"?btn("cont","Continuar o julgamento"):wait("juiz","continuar")}
- else if(S.ph=="palavra"){const r=wordsLeft()[0]||"reu",w=S.word[r];h=`${stage(r)}<div class="pad grow"><h2>Qual era a palavra secreta de ${esc(nickOf(R[r]))}?</h2>${my=="juiz"?`<p>Ela foi dita durante o julgamento. Você percebeu?</p><div class="pick">${w.o.map(x=>btn("guess",esc(x),"",x)).join("")}</div>`:`<p>O juiz está tentando descobrir. Não entregue nada!</p>${wait("juiz","escolher")}`}${warn}</div>`}
- else if(S.ph=="veredito"){h=`${stage("juiz")}<div class="pad grow"><h2>${my=="juiz"?"Hora do veredito":"O juiz está decidindo…"}</h2>${crime}<div class="paper"><small>O que foi apresentado</small>${S.table.map(x=>`<p><b>${esc(nickOf(R[x.r]))}:</b> ${esc(x.c)}</p>`).join("")}</div>
-  ${my=="juiz"?`<p>Quem fez a melhor atuação?</p><div class="row">${["reu","adv"].map(r=>btn("star",esc(nickOf(R[r])),sel.star==r?"":"alt",r)).join("")}</div>`:""}${warn}</div>`;
-  if(my=="juiz")foot=sel.star?`<div class="row">${btn("verdict","Inocente","","1")}${btn("verdict","Culpado","alt","")}</div>`:`<p class="sub" style="text-align:center">Escolha a melhor atuação para liberar o veredito.</p>`}
- else if(S.ph=="res"){const w=["reu","adv"].map(r=>{const x=S.word[r],n=esc(nickOf(R[r]));return`<p><b>${n}</b>: a palavra era “${esc(x.w)}”. ${!x.said?"Não conseguiu falar.":x.g==x.w?"O juiz descobriu!":"Passou batida!"}</p>`}).join("");
-  h=`<div class="pad grow"><div class="paper"><div class="verd big ${S.res.ok?"ok":""}">${S.res.ok?"INOCENTE":"CULPADO"}</div>${S.res.ok?`<p>${esc(nickOf(R.reu))} está livre!</p>`:`<small>Pena de ${esc(nickOf(R.reu))}</small><h2>${esc(S.pena)}</h2>`}</div><div class="paper"><p><b>Melhor atuação:</b> ${esc(nickOf(R[S.res.star]))}</p>${w}</div>${score(S.res.g)}${warn}</div>`;
+ else if(S.ph=="caso"){h=`${stage(my)}<div class="pad grow"><h2>${my=="juiz"?"Você é o juiz. Quem foi?":`É você contra ${esc(nickOf(R[rival(my)]))}!`}</h2>${crime}<p>${my=="juiz"?`Os suspeitos são ${esc(nickOf(R.reu))} e ${esc(nickOf(R.adv))}. Leia o crime em voz alta, escute os dois e escolha o culpado.`:`Convença ${esc(nickOf(R.juiz))} de que a culpa não é sua.`}</p>${clima}${warn}</div>`;
+  foot=my=="juiz"?btn("open","Bater o martelo"):wait("juiz","bater o martelo")}
+ else if(S.ph=="turno"){const w=T.who,v=w&&esc(nickOf(R[rival(w)]));
+  if(!w){h=`${stage(my=="juiz"?"juiz":my)}<div class="pad grow"><h2>Bate-boca!</h2><p>${my=="juiz"?`${esc(nickOf(R.reu))} e ${esc(nickOf(R.adv))} falam ao mesmo tempo. Boa sorte.`:"Fale por cima, se defenda, acuse de volta. Vale tudo!"}</p>${crime}${clima}${warn}</div>`;foot=my=="juiz"?btn("done","Silêncio no tribunal!"):""}
+  else if(!S.card){h=`${stage(w)}<div class="pad grow"><h2>${my==w?`O que você achou no quarto de ${v}?`:`Vez de ${esc(nickOf(R[w]))}`}</h2>${my==w?`<div class="pick">${S.hand[w].map((c,i)=>btn("pick",esc(c),"",i)).join("")}</div>`:`${crime}${wait(w,"escolher uma prova")}`}${clima}${warn}</div>`}
+  else{h=`${stage(w)}<div class="pad grow">${my==w?`<p>Leia em voz alta e continue:</p>`:`<h2>${esc(nickOf(R[w]))} está acusando ${my=="juiz"?v:"você"}</h2>`}<div class="paper"><p class="big" style="font-size:23px">“Eu achei ${esc(low(S.card))} no quarto de ${v}, e isso prova que…”</p><small>Crime: ${esc(S.caso)}</small></div>${clima}${warn}</div>`;
+   foot=my==w?btn("done","Terminei de falar"):`<div class="row3">${btn("fx","Palmas","alt","palmas")}${btn("fx","Vaia","alt","vaia")}${btn("fx","Tambor","alt","tambor")}</div>`}}
+ else if(S.ph=="veredito"){h=`${stage("juiz")}<div class="pad grow"><h2>${my=="juiz"?"Quem é o culpado?":"O juiz está decidindo…"}</h2>${my=="juiz"?`<div class="row">${["reu","adv"].map(r=>`<button data-a="verdict" data-v="${r}">${face(r).replace("<svg",'<svg style="width:84px;display:block;margin:auto"')}${esc(nickOf(R[r]))}</button>`).join("")}</div>`:`<p>Vai sobrar para ${two()}.</p>`}${crime}${warn}</div>`}
+ else if(S.ph=="res"){h=`${stage(S.res.g)}<div class="pad grow"><div class="paper"><div class="verd big">CULPADO</div><h2 style="text-align:center">Foi ${esc(nickOf(R[S.res.g]))}!</h2></div><div class="paper"><small>Prenda de ${esc(nickOf(R[S.res.g]))}</small><p class="big" style="font-size:20px">${esc(S.pena)}</p></div>${score(S.res.free)}${warn}</div>`;
   foot=isHost?btn("nextcase",S.r+1>=S.total?"Ver o resultado final":"Próximo caso"):`<p class="sub">${esc(S.pl[0].nick)} vai chamar o próximo.</p>`}
- else if(S.ph=="fim"){const mx=Math.max(...S.pl.map(x=>x.pts)),win=S.pl.filter(x=>x.pts==mx),r=Object.keys(R).find(k=>R[k]==win[0].p);h=`${stage(r)}<div class="pad grow"><h1>${win.length>1?"Empate!":esc(win[0].nick)+" venceu!"}</h1><p>${win.length>1?win.map(x=>esc(x.nick)).join(" e ")+" dividem o martelo de ouro.":"Dono oficial do martelo de ouro."}</p>${score()}${warn}</div>`;foot=isHost?btn("start","Jogar de novo"):`<p class="sub">${esc(S.pl[0].nick)} pode começar outra partida.</p>`}
- const clock=S.end?`<div class="top" style="padding-block:4px"><b>${T.t}</b><span class="clock" id="clk"></span></div><div class="bar"><i id="bar"></i></div>`:"";
+ else if(S.ph=="fim"){const mx=Math.max(...S.pl.map(x=>x.pts)),win=S.pl.filter(x=>x.pts==mx),r=Object.keys(R).find(k=>R[k]==win[0].p);h=`${stage(r)}<div class="pad grow"><h1>${win.length>1?"Empate!":esc(win[0].nick)+" venceu!"}</h1><p>${win.length>1?win.map(x=>esc(x.nick)).join(", ").replace(/, ([^,]*)$/," e $1")+" dividem o martelo de ouro.":"Dono oficial do martelo de ouro."}</p>${score()}${warn}</div>`;foot=isHost?btn("start","Jogar de novo"):`<p class="sub">${esc(S.pl[0].nick)} pode começar outra partida.</p>`}
+ const clock=S.end?`<div class="top" style="padding-block:4px"><b>${T.who?`${esc(nickOf(R[T.who]))} falando`:"Bate-boca"}</b><span class="clock" id="clk"></span></div><div class="bar"><i id="bar"></i></div>`:"";
  app.innerHTML=`<div style="position:sticky;top:0;z-index:3">${topbar(head)}${clock}</div>`+h+(foot?`<div class="foot">${foot}</div>`:"");tick()}
 function tick(){if(!S?.end)return;const l=Math.max(0,S.end-Date.now()),c=$("#clk"),b=$("#bar");if(!c)return;const s=Math.ceil(l/1000);c.textContent=`0:${String(s).padStart(2,"0")}`;b.style.transform=`scaleX(${Math.min(1,l/(TURNS[S.ti].s*1000))})`;app.classList.toggle("low",s<=10)}
 let msgT;function toast(t){net(t);clearTimeout(msgT);msgT=setTimeout(()=>{msgT=0;net("")},5000)}
@@ -261,10 +239,9 @@ const A={
  leave(b){if(b.dataset.sure!="1"){b.dataset.sure="1";b.textContent="Sair mesmo?";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="Sair"}},3000);return}
   if(isHost){S.closed=true;cast();store.del("host")}else{send({t:"leave"});store.del("guest")}setTimeout(stop,250)},
  async invite(){const url=location.origin+location.pathname+"#"+room;try{if(navigator.share)await navigator.share({title:"Tribunal do Absurdo",text:"Entra no Tribunal do Absurdo! Sala "+room,url});else{await navigator.clipboard.writeText(url);toast("Link copiado.")}}catch(e){if(e.name!="AbortError")toast("Link: "+url)}},
- total(b){send({t:"total",v:+b.dataset.v})},pick(b){send({t:"pick",v:+b.dataset.v})},guess(b){send({t:"guess",v:b.dataset.v})},said(b){send({t:"said",v:!!b.dataset.v})},
- star(b){sel.star=b.dataset.v;render()},verdict(b){send({t:"verdict",v:!!b.dataset.v,star:sel.star});sel={}},
+ total(b){send({t:"total",v:+b.dataset.v})},pick(b){send({t:"pick",v:+b.dataset.v})},verdict(b){send({t:"verdict",v:b.dataset.v})},
  fx(b){play(b.dataset.v);pub("f",{p:me,f:b.dataset.v},0);b.disabled=true;setTimeout(()=>b.disabled=false,1500)}};
-for(const t of["start","open","done","cont","prot","nextcase"])A[t]=b=>{b.disabled=true;setTimeout(()=>b.disabled=false,2500);send({t})};
+for(const t of["start","open","done","nextcase"])A[t]=b=>{b.disabled=true;setTimeout(()=>b.disabled=false,2500);send({t})};
 document.addEventListener("click",e=>{ctx();const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b)});
 $("#closeRules").onclick=()=>$("#rules").close();
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="code")A.join()});
