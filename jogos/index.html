@@ -264,7 +264,7 @@ function home(){key="home";paint();const saved=store.get("host"),old=saved&&Date
  <div><label for="nick">Seu apelido</label><input id="nick" maxlength="14" autocomplete="off" value="${esc(nick)}"></div>${h?"":btn("create","Criar sala")}
  <div class="row"><input id="code" aria-label="Código da sala" placeholder="CÓDIGO" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(h||g||"")}">${btn("join","Entrar",h?"":"alt")}</div>
  ${h?btn("create","Prefiro criar outra sala","ghost"):""}${old?btn("resume",`Voltar para a minha sala ${esc(old.room)}`,"alt"):""}
- <div class="paper">${Object.values(GAMES).map(x=>`<p><b>${x.t}.</b> ${x.d}</p>`).join("")}</div><a href="../cidade/">Jogar o Donos da Cidade (tabuleiro grande)</a><a href="../bairro/">Jogar o Dono do Bairro (tabuleiro)</a><a href="../tribunal/">Jogar o Tribunal do Absurdo</a></div>`}
+ <div class="paper">${Object.values(GAMES).map(x=>`<p><b>${x.t}.</b> ${x.d}</p>`).join("")}</div><a href="../familia/">Mais gente? Família no Caos (até 6)</a><a href="../cidade/">Jogar o Donos da Cidade (tabuleiro grande)</a><a href="../bairro/">Jogar o Dono do Bairro (tabuleiro)</a><a href="../tribunal/">Jogar o Tribunal do Absurdo</a></div>`}
 function render(){
  if(!room)return;
  if(!S){app.innerHTML=`${topbar("Sala "+esc(room))}<div class="pad"><h2>Procurando a sala ${esc(room)}…</h2><p>Confira o código e veja se quem criou a sala está com o jogo aberto na tela.</p></div>`;key="wait";return}
