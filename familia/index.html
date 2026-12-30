@@ -330,7 +330,7 @@ function home(){key="home";paint();const saved=store.get("host"),old=saved&&Date
  app.innerHTML=`${fam}<div class="pad grow"><h1>Família no Caos</h1><p>Cinco jogos para jogar junto e no grito, cada um no seu celular. De 2 a 6 pessoas.</p>
  <div><label for="nick">Seu nome</label><input id="nick" maxlength="12" autocomplete="off" value="${esc(nick)}"></div>${h?"":btn("create","Criar sala")}
  <div class="row"><input id="code" aria-label="Código da sala" placeholder="CÓDIGO" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(h||g||"")}">${btn("join","Entrar",h?"":"alt")}</div>
- ${h?btn("create","Prefiro criar outra sala","ghost"):""}${old?btn("resume",`Voltar para a minha sala ${esc(old.room)}`,"alt"):""}<a href="../roda/">Um celular só: Roda de Jogos</a><a href="../jogos/">Jogos de 3 pessoas: Noite do Caô</a></div>`}
+ ${h?btn("create","Prefiro criar outra sala","ghost"):""}${old?btn("resume",`Voltar para a minha sala ${esc(old.room)}`,"alt"):""}<a href="../bomba/">Cooperativo: Bomba de Macaco</a><a href="../mesa/">Para pensar: Mesa de Cartas</a><a href="../roda/">Um celular só: Roda de Jogos</a><a href="../jogos/">Jogos de 3 pessoas: Noite do Caô</a></div>`}
 const embar=(L,k)=>{const a=[...L],o=[];let h=k*7919+13;while(a.length){h=(h*48271)%2147483647;o.push(a.splice(h%a.length,1)[0])}return o};
 const VIEW={
 coz(){const d=S.d,o=d.ord[me],mine=d.ctr.filter(c=>c.o==me),pan=`<div class="pans">${Array.from({length:[5,4,3][nv()]},(_,i)=>art("coz",`opacity:${i<d.lives?1:.2}`)).join("")}</div>`,pr=`<div class="bar"><i style="transform:scaleX(${Math.min(1,d.done/d.need)})"></i></div>`;
